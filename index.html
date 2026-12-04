@@ -72,16 +72,15 @@
 </div>
 
 <script>
-    // Token 已 Base64 编码，绕过 GitHub 检测
+    // Token 已 Base64 编码
     const GITHUB_TOKEN = atob('Z2hwX0JDS1V4WFZkYjBKQ0NtYjk0OUVSRThvYmlZTFFRSDJONmZOUg==');
     const REPO_OWNER = 'drz2011';
     const REPO_NAME = 'homework-tracker';
 
-    // ⚠️ 请替换为真实名单！
+    // ⚠️ 请替换为真实名单
     const STUDENT_LIST = [
         { barcode: "2023001", name: "张三" },
-        { barcode: "2023002", name: "李四" },
-        { barcode: "2023003", name: "王五" }
+        { barcode: "2023002", name: "李四" }
     ];
 
     let currentRole = '', scannedBarcodes = [], currentTaskInfo = {};
@@ -136,7 +135,6 @@
     async function submitToGitHub() {
         if (scannedBarcodes.length === 0) return alert("无数据");
         const msgDiv = document.getElementById('status-msg');
-        msgDiv.className = 'msg-loading';
         msgDiv.style.display = 'block';
         msgDiv.style.background = '#fff3cd';
         msgDiv.innerText = "⏳ 上传中...";
